@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}img{max-width:100%}</style>
+<title>Калмкодинг</title>
+<meta name="claude:search" content="Праздничный сайт Калмкодинга в калмыцком стиле: обучение сайтам и первые клиенты для портфолио. Анимации, лотосы, калмыцкие слова и кнопка, по которой Аюка дует.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,500;0,900;1,700&family=Noto+Sans:wght@400;600;800&display=swap">
+<style>
+/* layout: праздничная афиша сверху вниз: герой, бегущая орда слов, путь, портфолио, главный, заявка */
+:root{color-scheme:dark;--night:#0b1440;--deep:#131f5c;--gold:#f2c14e;--sun:#ffd21f;--red:#d7263d;--sky:#1aa7d0;--milk:#fdf6e3;
+--d:'Noto Serif Display',Georgia,serif;--b:'Noto Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--milk);font:16px/1.6 var(--b);overflow-x:hidden}
+.w{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:64px}
+h1,h2,h3{font-family:var(--d);line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.5rem,9.5vw,6rem);font-weight:900;background:linear-gradient(100deg,var(--gold) 20%,#fff6c9 40%,var(--gold) 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;padding-bottom:.08em}
+h2{font-size:clamp(1.9rem,5vw,3.2rem);color:var(--gold);margin-bottom:28px;text-align:center}
+h3{font-size:1.35rem;color:var(--sun);margin-bottom:8px}
+.orn{height:14px;background:repeating-linear-gradient(45deg,var(--gold) 0 6px,var(--red) 6px 12px,var(--deep) 12px 18px)}
+.hero{position:relative;background:radial-gradient(circle at 50% 30%,#24389a,var(--night) 70%)}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding-block:56px}
+.hero .w>*{min-width:0}
+.over{color:var(--sun);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+.frame{position:relative;padding:8px;border-radius:200px 200px 12px 12px;background:conic-gradient(from var(--a,0deg),var(--gold),var(--red),var(--sky),var(--sun),var(--gold));animation:spinA 5s linear infinite}
+.frame img{display:block;width:100%;border-radius:194px 194px 8px 8px}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.btn{display:inline-block;border:0;cursor:pointer;font:800 1rem var(--b);padding:14px 24px;border-radius:4px;background:var(--sun);color:var(--night);text-decoration:none;box-shadow:0 5px 0 var(--red);transition:transform .12s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}.btn:active{transform:translateY(3px)}
+.btn:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.row{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.marq{overflow:hidden;background:var(--sun);color:var(--night);font:900 1.6rem var(--d);white-space:nowrap;padding-block:10px}
+.marq div{display:inline-block;animation:run 24s linear infinite}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px}
+@media(min-width:1000px){.grid:has(.step){grid-template-columns:repeat(4,1fr)}}
+.step{border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:4px;background:var(--deep);padding:24px;transition:transform .25s}
+.step:hover{transform:translateY(-8px)}
+.num{font:italic 700 2.6rem var(--d);color:var(--red);-webkit-text-stroke:1px var(--gold)}
+.work{background:var(--milk);color:var(--night);border-radius:8px;overflow:hidden;transition:transform .25s}
+.work:hover{transform:rotate(-2deg) scale(1.03)}
+.shot{height:150px;display:grid;place-content:center;text-align:center;font:900 1.7rem var(--d);color:#fff;padding:12px}
+.work p{margin:0;padding:14px 18px}
+.tag{font-size:.75rem;font-weight:800;color:var(--red);text-transform:uppercase}
+.boss{text-align:center;background:var(--deep)}
+.medal{width:180px;height:180px;margin:0 auto 20px;border-radius:50%;background:var(--sky);border:8px double var(--sun);display:grid;place-content:center;font-size:0;animation:float 4s ease-in-out infinite}
+.medal svg{width:130px;height:130px}
+#say{min-height:3.2em;font:italic 700 1.4rem var(--d);color:var(--sun);margin:22px 0 0}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px;margin:0;text-align:center}
+dt{font:900 1.8rem var(--d);color:var(--sun)}dd{margin:0}
+form{max-width:560px;margin:0 auto;display:grid;gap:12px}
+input,textarea{width:100%;font:1rem var(--b);padding:12px;border:2px solid var(--gold);border-radius:4px;background:var(--milk);color:var(--night)}
+.petal{position:fixed;top:0;left:0;pointer-events:none;width:14px;height:22px;border-radius:100% 0 100% 0;z-index:20}
+footer{text-align:center;padding-block:40px}
+@keyframes shine{to{background-position:-250% 0}}
+@keyframes spinA{to{--a:360deg}}
+@keyframes run{to{transform:translateX(-50%)}}
+@keyframes float{50%{transform:translateY(-12px) rotate(4deg)}}
+@keyframes rise{from{transform:translateY(40px) scale(.94)}}
+.hero .w>*{animation:rise .9s cubic-bezier(.2,1.4,.4,1)}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<header class="hero"><div class="w">
+  <div>
+    <div class="over">ООО «Баиры Эрдниевичи Манджиевы»</div>
+    <h1>КАЛМ<wbr>КОДИНГ</h1>
+    <p style="font:700 1.5rem var(--d);margin:8px 0">Мендвт! Учим делать сайты и помогаем найти первых клиентов.</p>
+    <p>Из степи в продакшен. Один Баир хорошо, а двести Баиров это уже отдел разработки.</p>
+    <div class="row"><a class="btn" href="#join">Хочу в орду</a><button class="btn" id="boom" type="button">Уралан!</button></div>
+  </div>
+  <div class="frame"><img src="photo.jpg" alt="Зал, полный улыбающихся разработчиков в калмыцких нарядах с ноутбуками и чаем, впереди плакат «Делаю сайты для компаний»"></div>
+</div></header>
+<div class="orn"></div>
+<div class="marq" aria-hidden="true"><div id="m"></div></div>
+
+<section><div class="w">
+  <h2>Сурһуль: путь кодера</h2>
+  <div class="grid">
+    <article class="step"><div class="num">1</div><h3>Наливаем цә</h3><p>Знакомимся, ставим инструменты, делаем первую страничку. Джомба обязательна.</p></article>
+    <article class="step"><div class="num">2</div><h3>Учимся</h3><p>HTML, CSS, JavaScript и нейросети. Багш смотрит код и объясняет по-человечески.</p></article>
+    <article class="step"><div class="num">3</div><h3>Первый клиент</h3><p>Помогаем найти заказчика, обсудить задачу и довести сайт до сдачи.</p></article>
+    <article class="step"><div class="num">4</div><h3>Портфолио</h3><p>Настоящая работа попадает в портфолио. С ней идти за следующим заказом легче.</p></article>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+  <h2>Что можно собрать в портфолио</h2>
+  <div class="grid">
+    <article class="work"><div class="shot" style="background:linear-gradient(135deg,#d7263d,#6b0f1e)">Джомба<br>у тёти Байрты</div><p><span class="tag">Учебный концепт</span><br>Сайт кафе: меню, адрес, бронь стола.</p></article>
+    <article class="work"><div class="shot" style="background:linear-gradient(135deg,#1aa7d0,#0b4a78)">Юрта<br>на выходные</div><p><span class="tag">Учебный концепт</span><br>Лендинг турбазы с фото и заявкой.</p></article>
+    <article class="work"><div class="shot" style="background:linear-gradient(135deg,#2f7d4f,#0f3b28)">Ваш<br>клиент</div><p><span class="tag">Место свободно</span><br>Сюда встанет твоя первая настоящая работа.</p></article>
+  </div>
+</div></section>
+
+<div class="orn"></div>
+<section class="boss"><div class="w">
+  <h2>Главный в орде</h2>
+  <div class="medal"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#fdf6e3" id="lotus"><path d="M50 12C62 30 62 55 50 72C38 55 38 30 50 12Z"/><path d="M22 28C42 36 50 55 50 72C32 68 22 50 22 28Z"/><path d="M78 28C58 36 50 55 50 72C68 68 78 50 78 28Z"/><path d="M8 52C28 50 44 62 50 74C32 80 15 70 8 52Z"/><path d="M92 52C72 50 56 62 50 74C68 80 85 70 92 52Z"/></g></svg></div>
+  <h3 style="font-size:2.4rem">Аюка Бамбышев</h3>
+  <p>Верховный багш Калмкодинга, хранитель дедлайнов и главный по чаю.</p>
+  <button class="btn" id="blow" type="button">Аюка, дунь!</button>
+  <p id="say" aria-live="polite">Аюка дунул один раз, и баги разлетелись по всей степи.</p>
+</div></section>
+<div class="orn"></div>
+
+<section><div class="w">
+  <h2>Мудрость степи</h2>
+  <dl>
+    <div><dt>Мендвт</dt><dd>здравствуйте</dd></div><div><dt>Ханҗанав</dt><dd>спасибо</dd></div>
+    <div><dt>Багш</dt><dd>учитель</dd></div><div><dt>Цә</dt><dd>чай, топливо разработчика</dd></div>
+    <div><dt>Сән болтха</dt><dd>пусть всё будет хорошо</dd></div><div><dt>Уралан</dt><dd>вперёд!</dd></div>
+  </dl>
+</div></section>
+
+<section id="join" style="padding-top:0"><div class="w">
+  <h2>Вступить в орду</h2>
+  <form id="f">
+    <label>Как тебя зовут <input id="n" required autocomplete="name"></label>
+    <label>Что умеешь и чего хочешь <textarea id="t" rows="3"></textarea></label>
+    <button class="btn">Скопировать заявку</button>
+    <p id="ok" aria-live="polite" style="margin:6px 0 0">Сайт сам ничего не отправляет: скопируй заявку и перешли Аюке.</p>
+  </form>
+</div></section>
+<div class="orn"></div>
+<footer class="w"><h3>Ханҗанав! Сән болтха!</h3>© 2026 Калмкодинг</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const words='МЕНДВТ ✿ УРАЛАН ✿ ХАЛЬМГ ТАҢҺЧ ✿ ДЖОМБА И JAVASCRIPT ✿ СӘН БОЛТХА ✿ ЭЛСТ ДЕПЛОИТ ✿ ';
+$('m').textContent=words.repeat(8);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C=['#ffd21f','#d7263d','#1aa7d0','#fdf6e3'];
+function burst(x,y,n){
+  if(calm)return;
+  for(let i=0;i<n;i++){
+    const p=document.createElement('i');p.className='petal';p.style.background=C[i%4];document.body.append(p);
+    const a=Math.random()*6.28,r=80+Math.random()*320;
+    p.animate([{transform:`translate(${x}px,${y}px)`,opacity:1},{transform:`translate(${x+Math.cos(a)*r}px,${y+Math.sin(a)*r+260}px) rotate(${Math.random()*900}deg)`,opacity:0}],
+      {duration:1300+Math.random()*900,easing:'cubic-bezier(.15,.7,.5,1)'}).onfinish=()=>p.remove();
+  }
+}
+const mid=e=>{const r=e.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]};
+$('boom').onclick=e=>burst(...mid(e.target),120);
+const lines=['Аюка дунул на цә: чай остыл, сервер тоже.','Аюка дунул в бичкүр: вся Элиста села верстать.','Аюка дунул на ноутбук: пыль ушла, баг остался.','Аюка дунул так, что сайт задеплоился сам.','Аюка дунул, и появился ещё один Баир Эрдниевич.'];
+let k=0;
+$('blow').onclick=e=>{$('say').textContent=lines[k++%lines.length];burst(...mid(e.target),80)};
+$('f').onsubmit=async e=>{
+  e.preventDefault();
+  const s=`Заявка в Калмкодинг\nИмя: ${$('n').value}\nО себе: ${$('t').value}`;
+  try{await navigator.clipboard.writeText(s);$('ok').textContent='Заявка скопирована. Перешли её Аюке.';burst(innerWidth/2,innerHeight/2,100)}
+  catch{$('t').value=s;$('t').select();$('ok').textContent='Не получилось скопировать. Выдели текст в поле и скопируй вручную.'}
+};
+setTimeout(()=>burst(innerWidth/2,innerHeight/3,70),600);
+</script>
+
+</body>
+</html>
